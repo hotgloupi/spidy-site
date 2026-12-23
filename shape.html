@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Spidy shape lab — orb weaver target + live rig</title>
+    <style>
+      body { background: #101418; color: #cfd8dc; font-family: monospace; }
+      .panel { position: relative; display: inline-block; margin: 12px; }
+      .panel canvas { position: absolute; left: 0; top: 0; touch-action: none; }
+      .panel canvas.under { position: static; }
+      h2 { margin: 8px 12px 0; }
+      #info { padding: 8px 12px; }
+      #controls { padding: 4px 12px; }
+      #controls label { display: inline-block; width: 220px; }
+      #controls input[type=range] { width: 160px; vertical-align: middle; }
+      #controls .val { display: inline-block; width: 48px; }
+      button { margin: 8px 12px; }
+      #tabs button.on { background: #37474f; color: #fff; }
+      #ctl { position: fixed; top: 8px; right: 8px; z-index: 20; padding: 10px 16px; font-size: 14px; }
+      #right { position: fixed; right: 0; top: 0; height: 100%; width: min(280px, 75vw); background: #161b20; overflow-y: auto; box-shadow: -2px 0 6px #000; }
+      #right:not(.hidden) { top: 52px; height: calc(100% - 52px); }
+      #right.hidden { display: none; }
+      #right h3 { margin: 10px 12px 4px; font-size: 13px; color: #90a4ae; }
+    </style>
+    <script type="module" crossorigin src="./assets/shape-CcqWaR13.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/SpiderRig-jwRTcREO.js">
+  </head>
+  <body>
+    <div id="info"></div>
+    <div id="targetsize"></div>
+    <div id="tabs"><button id="tab-side">SIDE</button><button id="tab-top">TOP</button><button id="ctl">Controls</button></div>
+    <button id="save">Save shape</button>
+    <button id="reset">Reset defaults</button>
+    <button id="joints" class="on">Joints: on</button>
+    <span id="saved"></span>
+    <div id="panel-side">
+      <div class="panel"><h2>SIDE — target + live rig</h2><canvas class="under" id="side-under" width="460" height="340"></canvas><canvas id="side" width="460" height="340"></canvas></div>
+    </div>
+    <div id="panel-top" style="display:none">
+      <div class="panel"><h2>TOP — target + live rig</h2><canvas class="under" id="top-under" width="460" height="340"></canvas><canvas id="top" width="460" height="340"></canvas></div>
+    </div>
+    <div id="right"><h3>Shape sliders</h3><div id="controls"></div></div>
+  </body>
+</html>
